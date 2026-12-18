@@ -7,18 +7,18 @@ This rule effects failures if the buffer size of a replay buffer is not explicit
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { ReplaySubject } from "rxjs";
+import { ReplaySubject } from 'rxjs';
 const subject = new ReplaySubject<number>();
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { ReplaySubject } from "rxjs";
+import { ReplaySubject } from 'rxjs';
 const subject = new ReplaySubject<number>(1);
 ```
 
 ```ts
-import { ReplaySubject } from "rxjs";
+import { ReplaySubject } from 'rxjs';
 const subject = new ReplaySubject<number>(Infinity);
 ```

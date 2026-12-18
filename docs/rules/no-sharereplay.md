@@ -10,10 +10,7 @@ This rule accepts a single option which is an object with an `allowConfig` prope
 
 ```json
 {
-  "rxjs/no-sharereplay": [
-    "error",
-    { "allowConfig": true }
-  ]
+  "rxjs/no-sharereplay": ["error", { "allowConfig": true }]
 }
 ```
 

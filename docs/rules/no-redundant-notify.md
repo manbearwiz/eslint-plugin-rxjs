@@ -9,20 +9,20 @@ Note that the rule _does not perform extensive analysis_. It uses a straightforw
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
 const subject = new Subject<number>();
 subject.next(42);
-subject.error(new Error("Kaboom!"));
+subject.error(new Error('Kaboom!'));
 subject.complete();
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 
 const subject = new Subject<number>();
 subject.next(42);
-subject.error(new Error("Kaboom!"));
+subject.error(new Error('Kaboom!'));
 ```

@@ -7,13 +7,13 @@ This rule prevents the use of explicit type arguments when the type arguments ca
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject } from 'rxjs';
 const subject = new BehaviorSubject<number>(42);
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject } from 'rxjs';
 const subject = new BehaviorSubject(42);
 ```

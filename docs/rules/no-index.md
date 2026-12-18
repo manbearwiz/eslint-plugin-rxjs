@@ -7,11 +7,11 @@ This rule effects failures if an index module is specified as the import locatio
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { of } from "rxjs/index";
+import { of } from 'rxjs/index';
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 ```

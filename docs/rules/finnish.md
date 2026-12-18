@@ -27,23 +27,23 @@ The default (Angular-friendly) configuration looks like this:
 
 ```json
 {
-    "rxjs/finnish": [
-        "error",
-        {
-            "functions": true,
-            "methods": true,
-            "names": {
-                "^(canActivate|canActivateChild|canDeactivate|canLoad|intercept|resolve|validate)$": false
-            },
-            "parameters": true,
-            "properties": true,
-            "strict": false,
-            "types": {
-                "^EventEmitter$": false
-            },
-            "variables": true
-        }
-    ]
+  "rxjs/finnish": [
+    "error",
+    {
+      "functions": true,
+      "methods": true,
+      "names": {
+        "^(canActivate|canActivateChild|canDeactivate|canLoad|intercept|resolve|validate)$": false
+      },
+      "parameters": true,
+      "properties": true,
+      "strict": false,
+      "types": {
+        "^EventEmitter$": false
+      },
+      "variables": true
+    }
+  ]
 }
 ```
 

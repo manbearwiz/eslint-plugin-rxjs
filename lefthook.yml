@@ -5,23 +5,23 @@ commit-msg:
   commands:
     commitlint:
       run: npx commitlint --edit {1}
-      fail_text: "Commit message does not follow conventional commit format"
+      fail_text: 'Commit message does not follow conventional commit format'
 
 pre-commit:
   parallel: true
   commands:
     format:
-      glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}"
-      run: npx @biomejs/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      glob: '*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,md,yml,yaml}'
+      run: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
       stage_fixed: true
     test:
-      glob: "*.ts"
+      glob: '*.ts'
       run: npx vitest related --reporter=vitest-tiny-reporter --run {staged_files}
-      fail_text: "Tests failed"
+      fail_text: 'Tests failed'
       env:
         TERM: dumb
     package-sync:
-      glob: "package*.json"
+      glob: 'package*.json'
       run: npm ls --depth=0 --silent
       fail_text: "Package.json and package-lock.json are out of sync. Run 'npm install' to fix."
 
@@ -30,8 +30,8 @@ pre-push:
   commands:
     test:
       run: npx vitest --run --reporter=vitest-tiny-reporter
-      fail_text: "Tests failed"
+      fail_text: 'Tests failed'
     check_format:
-      run: npx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true .
+      run: npx biome check --error-on-warnings
     publint:
       run: npm run build && npx --yes publint

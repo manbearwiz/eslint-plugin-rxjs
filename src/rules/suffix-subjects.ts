@@ -115,7 +115,7 @@ const rule = ruleCreator({
         }
       },
       'PropertyDefinition[computed=false]': (node: es.PropertyDefinition) => {
-        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: the selector guarantees a non-computed key
         const anyNode = node as any;
         if (validate.properties) {
           checkNode(anyNode.key);
@@ -204,7 +204,7 @@ const rule = ruleCreator({
         }
       },
       'TSPropertySignature[computed=false]': (node: es.Node) => {
-        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: the selector guarantees a non-computed key
         const anyNode = node as any;
         if (validate.properties) {
           checkNode(anyNode.key);

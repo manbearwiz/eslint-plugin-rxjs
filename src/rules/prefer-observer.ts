@@ -86,15 +86,15 @@ const rule = ruleCreator({
         }
         observer += ' }';
 
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
+        // biome-ignore lint/style/noNonNullAssertion: the fix is only offered when at least one argument exists
         yield fixer.replaceText(callExpression.arguments[0]!, observer);
 
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
+        // biome-ignore lint/style/noNonNullAssertion: the fix is only offered when at least one argument exists
         const [, start] = callExpression.arguments[0]!.range;
         const [, end] =
           callExpression.arguments[callExpression.arguments.length - 1]
             ?.range ?? [];
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
+        // biome-ignore lint/style/noNonNullAssertion: the fix is only offered when at least one argument exists
         yield fixer.removeRange([start, end!]);
       }
 

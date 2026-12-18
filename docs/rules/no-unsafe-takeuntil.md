@@ -10,16 +10,16 @@ Examples of **incorrect** code for this rule:
 
 ```ts
 const combined = source
-    .pipe(takeUntil(notifier), combineLatest(b))
-    .subscribe((value) => console.log(value));
+  .pipe(takeUntil(notifier), combineLatest(b))
+  .subscribe((value) => console.log(value));
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
 const combined = source
-    .pipe(combineLatest(b), takeUntil(notifier))
-    .subscribe((value) => console.log(value));
+  .pipe(combineLatest(b), takeUntil(notifier))
+  .subscribe((value) => console.log(value));
 ```
 
 ## Options
@@ -30,12 +30,12 @@ By default, the `allow` property contains all of the built-in operators that are
 
 ```json
 {
-    "rxjs/no-unsafe-takeuntil": [
-        "error",
-        {
-            "alias": ["untilDestroyed"]
-        }
-    ]
+  "rxjs/no-unsafe-takeuntil": [
+    "error",
+    {
+      "alias": ["untilDestroyed"]
+    }
+  ]
 }
 ```
 

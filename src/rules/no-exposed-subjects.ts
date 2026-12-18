@@ -1,6 +1,5 @@
 import { AST_NODE_TYPES, type TSESTree as es } from '@typescript-eslint/utils';
-import { getTypeServices } from '../utils';
-import { ruleCreator } from '../utils';
+import { getTypeServices, ruleCreator } from '../utils';
 
 const defaultAllowedTypesRegExp = /^EventEmitter$/;
 
@@ -94,7 +93,7 @@ const rule = ruleCreator({
         },
       [`MethodDefinition[accessibility!=${accessibilityRexExp}][kind='method']`]:
         (node: es.MethodDefinition) => {
-          // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+          // biome-ignore lint/suspicious/noExplicitAny: MethodDefinition value types omit returnType
           const functionExpression = node.value as any;
           const returnType = functionExpression.returnType;
           if (!returnType) {

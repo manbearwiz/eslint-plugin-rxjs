@@ -74,7 +74,7 @@ const rule = ruleCreator({
         callback.type === AST_NODE_TYPES.FunctionExpression
       ) {
         const params = callback.params;
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
+        // biome-ignore lint/style/noNonNullAssertion: noUncheckedIndexedAccess; checked on the next line
         const param = params[0]!;
         if (!param) {
           return;

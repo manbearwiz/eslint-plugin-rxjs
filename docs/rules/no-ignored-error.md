@@ -12,7 +12,7 @@ source.subscribe((value) => console.log(value));
 
 ```ts
 source.subscribe({
-  next: (value) => console.log(value)
+  next: (value) => console.log(value),
 });
 ```
 
@@ -21,13 +21,13 @@ Examples of **correct** code for this rule:
 ```ts
 source.subscribe(
   (value) => console.log(value),
-  (error) => console.error(error)
+  (error) => console.error(error),
 );
 ```
 
 ```ts
 source.subscribe({
   next: (value) => console.log(value),
-  error: (error) => console.error(error)
+  error: (error) => console.error(error),
 });
 ```

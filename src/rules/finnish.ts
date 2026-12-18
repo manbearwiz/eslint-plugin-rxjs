@@ -97,7 +97,7 @@ const rule = ruleCreator({
         return;
       }
       const shouldBeFinnish = hasFinnish
-        ? // biome-ignore lint/suspicious/noEmptyBlockStatements: <explanation>
+        ? // biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op when the name is already Finnish
           () => {}
         : () =>
             context.report({
@@ -110,7 +110,7 @@ const rule = ruleCreator({
               loc: getLoc(tsNode),
               messageId: 'shouldNotBeFinnish',
             })
-        : // biome-ignore lint/suspicious/noEmptyBlockStatements: <explanation>
+        : // biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op when the name is not Finnish
           () => {};
       if (
         couldBeObservable(typeNode || nameNode) ||
@@ -265,7 +265,9 @@ const rule = ruleCreator({
           checkNode(node.key, node);
         }
         if (validate.parameters) {
-          node.params.forEach((param: es.Node) => checkNode(param));
+          for (const param of node.params) {
+            checkNode(param);
+          }
         }
       },
       'TSParameterProperty > Identifier': (node: es.Identifier) => {

@@ -18,13 +18,13 @@ const plugin = {
 
 const createConfigs = (plugin: TSESLint.FlatConfig.Plugin) => ({
   recommended:
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    // biome-ignore lint/suspicious/noExplicitAny: classic (eslintrc) configs are not typed as flat configs
     recommendedClassic as any as TSESLint.FlatConfig.Config,
   'recommended-type-checked':
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    // biome-ignore lint/suspicious/noExplicitAny: classic (eslintrc) configs are not typed as flat configs
     recommendedClassic as any as TSESLint.FlatConfig.Config,
   'disable-type-checked':
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    // biome-ignore lint/suspicious/noExplicitAny: classic (eslintrc) configs are not typed as flat configs
     disableTypeCheckedClassic as any as TSESLint.FlatConfig.Config,
   recommendedTypeChecked: recommended(plugin),
   disableTypeChecked: disableTypeChecked(plugin),

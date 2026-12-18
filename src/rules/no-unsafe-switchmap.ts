@@ -5,7 +5,7 @@ import { defaultObservable } from '../constants';
 import { getTypeServices, ruleCreator } from '../utils';
 
 function createRegExpForWords(config: string | string[]): RegExp | undefined {
-  if (!config || !config.length) {
+  if (!config?.length) {
     return undefined;
   }
   const flags = 'i';

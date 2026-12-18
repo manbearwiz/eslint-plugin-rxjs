@@ -8,9 +8,9 @@ Examples of **incorrect** code for this rule:
 
 ```ts
 actions.pipe(
-  ofType("SOMETHING"),
+  ofType('SOMETHING'),
   switchMap((action) => something(action)),
-  catchError(handleError)
+  catchError(handleError),
 );
 ```
 
@@ -18,21 +18,19 @@ Examples of **correct** code for this rule:
 
 ```ts
 actions.pipe(
-  ofType("SOMETHING"),
-  switchMap((action) => something(action).pipe(
-    catchError(handleError)
-  ))
+  ofType('SOMETHING'),
+  switchMap((action) => something(action).pipe(catchError(handleError))),
 );
 ```
 
 ```ts
 actions.pipe(
-  ofType("SOMETHING"),
+  ofType('SOMETHING'),
   switchMap((action) => something(action)),
   catchError((error, caught) => {
     handleError(error);
     return caught;
-  })
+  }),
 );
 ```
 
@@ -42,9 +40,6 @@ This rule accepts a single option which is an object with an `observable` proper
 
 ```json
 {
-  "rxjs/no-unsafe-catch": [
-    "error",
-    { "observable": "[Aa]ction(s|s\\$|\\$)$" }
-  ]
+  "rxjs/no-unsafe-catch": ["error", { "observable": "[Aa]ction(s|s\\$|\\$)$" }]
 }
 ```

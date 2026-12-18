@@ -1,6 +1,5 @@
 import type { TSESTree as es } from '@typescript-eslint/utils';
-import { getTypeServices } from '../utils';
-import { ruleCreator } from '../utils';
+import { getTypeServices, ruleCreator } from '../utils';
 
 const rule = ruleCreator({
   defaultOptions: [{}] as readonly Record<string, boolean | string>[],
