@@ -25,7 +25,8 @@
     "prepublish": "npm run build",
     "semantic-release": "semantic-release",
     "lint": "biome check --error-on-warnings",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@typescript-eslint/utils": "^7.11.0 || ^8.8.1",
@@ -44,6 +45,7 @@
     "@types/node": "^22.20.8",
     "@typescript-eslint/parser": "^7.11.0 || ^8.8.1",
     "@typescript-eslint/rule-tester": "^7.11.0 || ^8.8.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "lefthook": "^2.0.0",
     "semantic-release": "^26.0.2",
