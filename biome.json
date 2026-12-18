@@ -24,7 +24,8 @@
       },
       "suspicious": {
         "noImportCycles": "error"
-      }
+      },
+      "nursery": "on"
     }
   },
   "javascript": {
@@ -38,6 +39,31 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "noArrayForEach": "off",
+            "noArrayReduce": "off",
+            "noBreakInNestedLoop": "off",
+            "noDuplicateIfBranches": "off",
+            "noExcessiveStatementsPerFunction": "off",
+            "noNegatedArrayPredicate": "off",
+            "noNull": "off",
+            "noReturnArrayPush": "off",
+            "noUnsafeTypeAssertion": "off",
+            "useCapitalizedConstructors": "off",
+            "useConsistentBooleanName": "off",
+            "useConsistentFunctionStyle": "off",
+            "useExplicitReturnType": "off",
+            "useExplicitType": "off",
+            "usePackageJsonCpu": "off",
+            "usePackageJsonEngines": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["**/*.ts"],
       "linter": {
