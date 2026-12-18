@@ -36,8 +36,14 @@ function createRuleTester({
       // Building the TypeScript program for a type-aware test file takes
       // seconds (much longer under coverage). The parser caches the program
       // per tsconfig, so build it here, while the test file is collected,
-      // rather than inside the first test case and its timeout.
-      parseForESLint('', { ...parserOptions, filePath: resolve(filename) });
+      // rather than inside the first test case and its timeout. Like
+      // RuleTester, opt out of the single-run mode the parser infers from
+      // CI=true: it reads files from disk, and tests/file.tsx doesn't exist.
+      parseForESLint('', {
+        ...parserOptions,
+        disallowAutomaticSingleRunInference: true,
+        filePath: resolve(filename),
+      });
     }
     const tester = new RuleTester({
       defaultFilenames: {
