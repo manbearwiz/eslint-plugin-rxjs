@@ -2,12 +2,13 @@ import { resolve } from 'node:path';
 import { parseForESLint } from '@typescript-eslint/parser';
 import { RuleTester } from '@typescript-eslint/rule-tester';
 import type { ParserOptions } from '@typescript-eslint/utils/ts-eslint';
-import { afterAll, describe, it } from 'vitest';
+import { afterAll, describe, it, vi } from 'vitest';
+import { registerCase, reportCallSites } from './call-sites';
 
 RuleTester.afterAll = afterAll;
 RuleTester.describe = describe;
-RuleTester.it = it;
-RuleTester.itOnly = it.only;
+RuleTester.it = reportCallSites(it);
+RuleTester.itOnly = reportCallSites(it.only);
 RuleTester.itSkip = it.skip;
 RuleTester.describeSkip = describe.skip;
 
@@ -52,18 +53,25 @@ function createRuleTester({
       },
     });
     const run = tester.run;
-    tester.run = (name, rule, { invalid = [], valid = [] }) =>
-      run.call(tester, name, rule, {
-        invalid: invalid.map((test) => ({
-          ...test,
-          languageOptions: { parserOptions },
-        })),
-        valid: valid.map((test) =>
-          typeof test === 'string'
-            ? { code: test, languageOptions: { parserOptions } }
-            : { ...test, languageOptions: { parserOptions } },
-        ),
-      });
+    // A failing case points at its fromFixture() call or, for cases that
+    // have none (such as plain-string valid cases), at this run() call.
+    // See call-sites.ts.
+    tester.run = vi.defineHelper<typeof run>(
+      (name, rule, { invalid = [], valid = [] }) => {
+        const runCallSite = new Error('call site');
+        run.call(tester, name, rule, {
+          invalid: invalid.map((test) => {
+            registerCase(test, runCallSite);
+            return { ...test, languageOptions: { parserOptions } };
+          }),
+          valid: valid.map((test) => {
+            const testCase = typeof test === 'string' ? { code: test } : test;
+            registerCase(testCase, runCallSite);
+            return { ...testCase, languageOptions: { parserOptions } };
+          }),
+        });
+      },
+    );
     return tester;
   };
 }

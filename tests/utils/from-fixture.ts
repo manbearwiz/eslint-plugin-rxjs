@@ -3,8 +3,10 @@ import type {
   SuggestionOutput,
   TestCaseError,
 } from '@typescript-eslint/rule-tester';
+import { vi } from 'vitest';
+import { recordCallSite } from './call-sites';
 
-export function fromFixture<TMessageIds extends string>(
+function fromFixtureImpl<TMessageIds extends string>(
   fixture: string,
   invalidTestCase?: {
     output?: string;
@@ -12,7 +14,7 @@ export function fromFixture<TMessageIds extends string>(
   },
 ): InvalidTestCase<TMessageIds, never>;
 
-export function fromFixture<
+function fromFixtureImpl<
   TMessageIds extends string,
   TOptions extends readonly unknown[],
 >(
@@ -25,7 +27,7 @@ export function fromFixture<
   },
 ): InvalidTestCase<TMessageIds, TOptions>;
 
-export function fromFixture<
+function fromFixtureImpl<
   TMessageIds extends string,
   TOptions extends readonly unknown[],
 >(
@@ -38,11 +40,16 @@ export function fromFixture<
   } = {},
 ): InvalidTestCase<TMessageIds, TOptions> {
   const { suggestions, ...rest } = invalidTestCase;
-  return {
+  const testCase = {
     ...rest,
     ...parseFixture(fixture, suggestions),
   };
+  recordCallSite(testCase);
+  return testCase;
 }
+
+// A failing case points at its fromFixture() call; see call-sites.ts.
+export const fromFixture = vi.defineHelper(fromFixtureImpl);
 
 function getSuggestions<TMessageIds extends string>(
   suggestions: readonly SuggestionOutput<TMessageIds>[] | null | undefined,
