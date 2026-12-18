@@ -128,3 +128,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Vitest artifacts and cache (attachments, blob/json/junit reports)
+.vitest/
