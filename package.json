@@ -41,16 +41,16 @@
     "@tsconfig/node-lts": "^22.0.1",
     "@tsconfig/strictest": "^2.0.5",
     "@types/common-tags": "^1.8.4",
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.20.8",
     "@typescript-eslint/parser": "^7.11.0 || ^8.8.1",
     "@typescript-eslint/rule-tester": "^7.11.0 || ^8.8.1",
-    "@vitest/ui": "^4.1.11",
-    "happy-dom": "^20.0.0",
+    "@vitest/ui": "^5.1.2",
     "lefthook": "^2.0.0",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.2",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.11",
-    "vitest-tiny-reporter": "^1.0.5"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vitest-tiny-reporter": "^2.0.0"
   },
   "peerDependencies": {
     "eslint": "^8.57.0 || ^9.0.0",
