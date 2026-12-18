@@ -44,7 +44,7 @@
     "lefthook": "^2.0.0",
     "semantic-release": "^25.0.9",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.11",
+    "vitest": "^5.1.2",
     "vitest-tiny-reporter": "^1.0.5"
   },
   "peerDependencies": {
