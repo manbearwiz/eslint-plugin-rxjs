@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { parseForESLint } from '@typescript-eslint/parser';
 import { RuleTester } from '@typescript-eslint/rule-tester';
 import type { ParserOptions } from '@typescript-eslint/utils/ts-eslint';
 import { afterAll, describe, it } from 'vitest';
@@ -31,6 +32,13 @@ function createRuleTester({
       project: typeScript && types ? project : undefined,
       sourceType: 'module',
     } as const;
+    if (parserOptions.project) {
+      // Building the TypeScript program for a type-aware test file takes
+      // seconds (much longer under coverage). The parser caches the program
+      // per tsconfig, so build it here, while the test file is collected,
+      // rather than inside the first test case and its timeout.
+      parseForESLint('', { ...parserOptions, filePath: resolve(filename) });
+    }
     const tester = new RuleTester({
       defaultFilenames: {
         ts: filename,
