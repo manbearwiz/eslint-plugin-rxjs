@@ -22,11 +22,11 @@ const rule = ruleCreator({
   create: (context) => {
     let hasFailure = false;
     let hasMacroImport = false;
-    let program: es.Program | undefined = undefined;
+    let program: es.Program | undefined;
 
     function fix(fixer: eslint.RuleFixer) {
       return fixer.insertTextBefore(
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
+        // biome-ignore lint/style/noNonNullAssertion: the fix only runs after Program has assigned program
         program!,
         `import "babel-plugin-rxjs-tools/macro";\n`,
       );

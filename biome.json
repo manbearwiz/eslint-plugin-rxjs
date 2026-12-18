@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.2/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": {
     "clientKind": "git",
     "enabled": true,
@@ -7,19 +7,23 @@
     "defaultBranch": "main"
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "formatWithErrors": false
+    "indentStyle": "space"
   },
-  "organizeImports": {
-    "enabled": true
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   },
   "linter": {
-    "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": {
         "useLiteralKeys": "off"
+      },
+      "suspicious": {
+        "noImportCycles": "error"
       }
     }
   },
@@ -28,18 +32,23 @@
       "quoteStyle": "single"
     }
   },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
   "overrides": [
     {
-      "include": ["**/*.ts"],
+      "includes": ["**/*.ts"],
       "linter": {
         "rules": {
           "complexity": {
             "noUselessTypeConstraint": "error",
             "noExtraBooleanCast": "error",
-            "noMultipleSpacesInRegularExpressionLiterals": "error",
             "noUselessCatch": "error",
-            "noWith": "error",
-            "noForEach": "off"
+            "noForEach": "off",
+            "noAdjacentSpacesInRegex": "error",
+            "noArguments": "error"
           },
           "correctness": {
             "noConstantCondition": "error",
@@ -48,8 +57,6 @@
             "noEmptyPattern": "error",
             "noGlobalObjectCalls": "error",
             "noInvalidConstructorSuper": "error",
-            "noInvalidNewBuiltin": "error",
-            "noNewSymbol": "off",
             "noNonoctalDecimalEscape": "error",
             "noPrecisionLoss": "error",
             "noSelfAssign": "error",
@@ -63,17 +70,16 @@
             "noUnusedLabels": "error",
             "noUnusedPrivateClassMembers": "error",
             "noUnusedVariables": "error",
-            "useArrayLiterals": "off",
             "useIsNan": "error",
             "useValidForDirection": "error",
-            "useYield": "error"
+            "useYield": "error",
+            "noInvalidBuiltinInstantiation": "error",
+            "useValidTypeof": "error"
           },
           "style": {
-            "noArguments": "error",
             "noInferrableTypes": "warn",
             "noNamespace": "error",
             "noNonNullAssertion": "error",
-            "noVar": "error",
             "useAsConstAssertion": "error",
             "useBlockStatements": "error",
             "useConst": "error",
@@ -85,7 +91,8 @@
             },
             "useForOf": "warn",
             "useSingleVarDeclarator": "error",
-            "useTemplate": "error"
+            "useTemplate": "error",
+            "useArrayLiterals": "off"
           },
           "suspicious": {
             "noAsyncPromiseExecutor": "error",
@@ -116,7 +123,8 @@
             "useAwait": "error",
             "useGetterReturn": "error",
             "useNamespaceKeyword": "error",
-            "useValidTypeof": "error"
+            "noWith": "error",
+            "noVar": "error"
           },
           "security": {
             "noGlobalEval": "error"

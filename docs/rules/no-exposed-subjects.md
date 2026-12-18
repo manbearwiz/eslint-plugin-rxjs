@@ -7,7 +7,7 @@ This rule prevents the public or protected subjects. Developers should instead e
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 class Answers {
   public answers: Subject<number>;
 }
@@ -16,7 +16,7 @@ class Answers {
 Examples of **correct** code for this rule:
 
 ```ts
-import { Subject } from "rxjs";
+import { Subject } from 'rxjs';
 class Answers {
   private _answers: Subject<string>;
   get answers() {
@@ -31,9 +31,6 @@ This rule accepts a single option which is an object with an `allowProtected` pr
 
 ```json
 {
-  "rxjs/no-exposed-subjects": [
-    "error",
-    { "allowProtected": true }
-  ]
+  "rxjs/no-exposed-subjects": ["error", { "allowProtected": true }]
 }
 ```

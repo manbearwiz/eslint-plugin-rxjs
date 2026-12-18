@@ -7,56 +7,56 @@ This rule requires an explicit type annotation for error parameters in error han
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { throwError } from "rxjs";
-import { catchError } from "rxjs/operators";
+import { throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
-throwError(() => new Error("Kaboom!")).pipe(
-  catchError((error) => console.error(error))
+throwError(() => new Error('Kaboom!')).pipe(
+  catchError((error) => console.error(error)),
 );
 ```
 
 ```ts
-import { throwError } from "rxjs";
+import { throwError } from 'rxjs';
 
-throwError(() => new Error("Kaboom!")).subscribe({
-  error: (error) => console.error(error)
+throwError(() => new Error('Kaboom!')).subscribe({
+  error: (error) => console.error(error),
 });
 ```
 
 ```ts
-import { throwError } from "rxjs";
-import { tap } from "rxjs/operators";
+import { throwError } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
-throwError(() => new Error("Kaboom!")).pipe(
-  tap(undefined, (error) => console.error(error))
+throwError(() => new Error('Kaboom!')).pipe(
+  tap(undefined, (error) => console.error(error)),
 );
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { throwError } from "rxjs";
-import { catchError } from "rxjs/operators";
+import { throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
-throwError(() => new Error("Kaboom!")).pipe(
-  catchError((error: unknown) => console.error(error))
+throwError(() => new Error('Kaboom!')).pipe(
+  catchError((error: unknown) => console.error(error)),
 );
 ```
 
 ```ts
-import { throwError } from "rxjs";
+import { throwError } from 'rxjs';
 
-throwError(() => new Error("Kaboom!")).subscribe({
-  error: (error: unknown) => console.error(error)
+throwError(() => new Error('Kaboom!')).subscribe({
+  error: (error: unknown) => console.error(error),
 });
 ```
 
 ```ts
-import { throwError } from "rxjs";
-import { tap } from "rxjs/operators";
+import { throwError } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
-throwError(() => new Error("Kaboom!")).pipe(
-  tap(undefined, (error: unknown) => console.error(error))
+throwError(() => new Error('Kaboom!')).pipe(
+  tap(undefined, (error: unknown) => console.error(error)),
 );
 ```
 
@@ -66,10 +66,7 @@ This rule accepts a single option which is an object with an `allowExplicitAny` 
 
 ```json
 {
-  "rxjs/no-implicit-any-catch": [
-    "error",
-    { "allowExplicitAny": true }
-  ]
+  "rxjs/no-implicit-any-catch": ["error", { "allowExplicitAny": true }]
 }
 ```
 

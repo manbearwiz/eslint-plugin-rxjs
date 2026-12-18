@@ -9,7 +9,7 @@ import { defaultObservable } from '../constants';
 import { ruleCreator } from '../utils';
 
 function isTypeReference(type: ts.Type): type is ts.TypeReference {
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  // biome-ignore lint/suspicious/noExplicitAny: ts.Type has no public target property; probing for TypeReference
   return Boolean((type as any).target);
 }
 

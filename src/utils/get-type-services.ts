@@ -1,8 +1,8 @@
 import {
   AST_NODE_TYPES,
   ESLintUtils,
-  type TSESLint,
   type TSESTree as es,
+  type TSESLint,
 } from '@typescript-eslint/utils';
 import ts from 'typescript';
 import { couldBeType as tsutilsEtcCouldBeType } from './could-be-type';

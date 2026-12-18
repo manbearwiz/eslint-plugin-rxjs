@@ -88,7 +88,7 @@ const rule = ruleCreator({
       'TSPropertySignature > Identifier[name=/[$]+$/]': (node: es.Identifier) =>
         checkNode(node, node.parent),
       'TSMethodSignature > Identifier[name=/[$]+$/]': (node: es.Identifier) => {
-        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        // biome-ignore lint/suspicious/noExplicitAny: parent may be any node type; key is checked at runtime
         const parent = node.parent as any;
         if (node === parent.key) {
           checkNode(node, parent);

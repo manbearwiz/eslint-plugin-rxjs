@@ -37,20 +37,20 @@ const rule = ruleCreator({
           const type = getTypeAtLocation(node.callee.object);
           if (isTypeReference(type) && couldBeType(type, 'Subject')) {
             const [typeArg] = typeChecker.getTypeArguments(type);
-            // biome-ignore lint/style/noNonNullAssertion: <explanation>
+            // biome-ignore lint/style/noNonNullAssertion: Subject always has one type argument
             if (isTypeFlagSet(typeArg!, ts.TypeFlags.Any)) {
               return;
             }
-            // biome-ignore lint/style/noNonNullAssertion: <explanation>
+            // biome-ignore lint/style/noNonNullAssertion: Subject always has one type argument
             if (isTypeFlagSet(typeArg!, ts.TypeFlags.Unknown)) {
               return;
             }
-            // biome-ignore lint/style/noNonNullAssertion: <explanation>
+            // biome-ignore lint/style/noNonNullAssertion: Subject always has one type argument
             if (isTypeFlagSet(typeArg!, ts.TypeFlags.Void)) {
               return;
             }
             if (
-              // biome-ignore lint/style/noNonNullAssertion: <explanation>
+              // biome-ignore lint/style/noNonNullAssertion: Subject always has one type argument
               isUnionType(typeArg!) &&
               typeArg.types.some((t) => isTypeFlagSet(t, ts.TypeFlags.Void))
             ) {

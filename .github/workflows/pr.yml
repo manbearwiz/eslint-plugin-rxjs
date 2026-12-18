@@ -26,7 +26,7 @@ jobs:
         run: npm audit signatures
 
       - name: Lint code
-        run: npm run lint
+        run: npx biome ci --error-on-warnings
 
       - name: Test
         run: npm run test

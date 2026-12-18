@@ -7,13 +7,13 @@ The effects failures if an observable returned by a function is neither assigned
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 of(42, 54);
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 const answers = of(42, 54);
 ```

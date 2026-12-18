@@ -8,8 +8,8 @@ Examples of **incorrect** code for this rule:
 
 ```ts
 actions.pipe(
-  ofType("SOMETHING"),
-  map(() => ({ type: "SOMETHING" }))
+  ofType('SOMETHING'),
+  map(() => ({ type: 'SOMETHING' })),
 );
 ```
 
@@ -17,20 +17,21 @@ Examples of **correct** code for this rule:
 
 ```ts
 actions.pipe(
-  ofType("SOMETHING"),
-  map(() => ({ type: "SOMETHING_ELSE" }))
+  ofType('SOMETHING'),
+  map(() => ({ type: 'SOMETHING_ELSE' })),
 );
 ```
 
 This rule can be used with effects _and epics_, so it makes **no attempt** to discern whether or not dispatching is disabled for an NgRx effect. That is, code like this will effect (🙈) a failure:
 
 ```ts
-someEffect = createEffect(() =>
-  this.actions$.pipe(
-    ofType("SOMETHING"),
-    tap(() => console.log("do something")),
-  ),
-  { dispatch: false }
+someEffect = createEffect(
+  () =>
+    this.actions$.pipe(
+      ofType('SOMETHING'),
+      tap(() => console.log('do something')),
+    ),
+  { dispatch: false },
 );
 ```
 
@@ -39,10 +40,10 @@ Instead, you can use the the RxJS [`ignoreElements`](https://rxjs.dev/api/operat
 ```ts
 someEffect = createEffect(() =>
   this.actions$.pipe(
-    ofType("SOMETHING"),
-    tap(() => console.log("do something")),
-    ignoreElements()
-  )
+    ofType('SOMETHING'),
+    tap(() => console.log('do something')),
+    ignoreElements(),
+  ),
 );
 ```
 
@@ -54,9 +55,6 @@ This rule accepts a single option which is an object with an `observable` proper
 
 ```json
 {
-  "rxjs/no-cyclic-action": [
-    "error",
-    { "observable": "[Aa]ction(s|s\\$|\\$)$" }
-  ]
+  "rxjs/no-cyclic-action": ["error", { "observable": "[Aa]ction(s|s\\$|\\$)$" }]
 }
 ```

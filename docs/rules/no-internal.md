@@ -7,11 +7,11 @@ This rule effects failures if an internal module is specified as the import loca
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { of } from "rxjs/internal/observable/of";
+import { of } from 'rxjs/internal/observable/of';
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 ```

@@ -7,7 +7,7 @@ This rule prevents the use of the static `create` function in `Observable`. Deve
 Examples of **incorrect** code for this rule:
 
 ```ts
-const answers = Observable.create(subscriber => {
+const answers = Observable.create((subscriber) => {
   subscriber.next(42);
   subscriber.next(54);
   subscriber.complete();
@@ -17,7 +17,7 @@ const answers = Observable.create(subscriber => {
 Examples of **correct** code for this rule:
 
 ```ts
-const answers = new Observable<number>(subscriber => {
+const answers = new Observable<number>((subscriber) => {
   subscriber.next(42);
   subscriber.next(54);
   subscriber.complete();

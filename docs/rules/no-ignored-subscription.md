@@ -7,23 +7,19 @@ The effects failures if an subscription returned by call to `subscribe` is neith
 Examples of **incorrect** code for this rule:
 
 ```ts
-interval(1e3).subscribe(
-  (value) => console.log(value)
-);
+interval(1e3).subscribe((value) => console.log(value));
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-const subscription = interval(1e3).subscribe(
-  (value) => console.log(value)
-);
+const subscription = interval(1e3).subscribe((value) => console.log(value));
 ```
 
 When subscribers are passed to `subscribe` they are chained, so the returned subscription can be ignored:
 
 ```ts
-const numbers = new Observable<number>(subscriber => {
+const numbers = new Observable<number>((subscriber) => {
   interval(1e3).subscribe(subscriber);
 });
 ```

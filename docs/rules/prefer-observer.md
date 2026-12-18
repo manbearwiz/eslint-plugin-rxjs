@@ -7,16 +7,16 @@ This rule effects failures if `subscribe` - or `tap` - is called with separate h
 Examples of **incorrect** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 of(42, 54).subscribe((value) => console.log(value));
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
-import { of } from "rxjs";
+import { of } from 'rxjs';
 of(42, 54).subscribe({
-  next: (value) => console.log(value)
+  next: (value) => console.log(value),
 });
 ```
 
@@ -26,9 +26,6 @@ This rule accepts a single option which is an object with an `allowNext` propert
 
 ```json
 {
-  "rxjs/prefer-observer": [
-    "error",
-    { "allowNext": false }
-  ]
+  "rxjs/prefer-observer": ["error", { "allowNext": false }]
 }
 ```
